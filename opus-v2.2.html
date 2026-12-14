@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Opus" />
+  <meta name="description" content="Um diário pessoal de caráter, propósito e constância." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./opus.css" />
+  <title>Opus v2.2 — Obra em construção contínua</title>
+
+
+  <style>
+    body {
+      background-color: #0B1120;
+      color: #F3EFE6;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #283552;
+      border-radius: 9999px;
+    }
+
+    .pillar-card {
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-box {
+      animation: modalSlideIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-[#D4AF37]/30 selection:text-[#F3EFE6]">
+
+  <!-- ==================== CABEÇALHO FIXO ==================== -->
+  <header class="sticky top-0 z-30 bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-800/90 px-3.5 py-2.5">
+    <div class="max-w-2xl mx-auto space-y-2">
+      <!-- Linha 1: Marca + Selo de Salvamento ao Vivo -->
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Emblema Clássico -->
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1B263F] to-[#0B1120] border border-[#D4AF37]/50 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-5 h-5 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9.2" class="opacity-40" />
+              <polygon points="12 2.8 14.3 9.7 21.2 12 14.3 14.3 12 21.2 9.7 14.3 2.8 12 9.7 9.7 12 2.8" />
+              <circle cx="12" cy="12" r="1.7" fill="#D4AF37" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wider text-[#F3EFE6] leading-none">
+                Opus
+              </h1>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#D4AF37]/15 text-[#E6C65B] border border-[#D4AF37]/35">
+                v2.2
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug mt-1 truncate">
+              A vida e o caráter são uma obra em construção contínua
+            </p>
+          </div>
+        </div>
+
+        <!-- Selo de Salvamento Garantido -->
+        <div id="save-badge"
+          class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-950/60 text-emerald-300 border border-emerald-500/35 transition-colors">
+          <span id="save-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="save-text" aria-live="polite">Salvo ✓</span>
+        </div>
+      </div>
+
+      <!-- Linha 2: Barra de Ações Rápidas (3 botões compactos) -->
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btn-open-inspirations" type="button"
+          class="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-[#131C31] hover:bg-[#1B263F] border border-[#D4AF37]/40 text-[#E6C65B] text-xs font-semibold active:scale-95 transition">
+          <svg class="w-3.5 h-3.5 text-[#D4AF37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          <span>Inspirações</span>
+        </button>
+
+        <button id="btn-install-app" type="button"
+          class="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-[#131C31] hover:bg-[#1B263F] border border-slate-700 text-[#F3EFE6] text-xs font-semibold active:scale-95 transition">
+          <svg class="w-3.5 h-3.5 text-[#D4AF37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span>Instalar App</span>
+        </button>
+
+        <button id="btn-open-backup" type="button"
+          class="flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-[#131C31] hover:bg-[#1B263F] border border-slate-700 text-[#F3EFE6] text-xs font-semibold active:scale-95 transition">
+          <svg class="w-3.5 h-3.5 text-[#D4AF37] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+          </svg>
+          <span>Backup</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MODAL 1: INSPIRAÇÕES DIÁRIAS ==================== -->
+  <div id="modal-inspirations" role="dialog" aria-modal="true" aria-labelledby="inspirations-title" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-box w-full max-w-lg bg-[#131C31] border border-[#D4AF37]/45 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-3.5 bg-[#0B1120] border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <h2 id="inspirations-title" class="font-serif text-base font-bold text-[#F3EFE6] tracking-wide">Inspirações Diárias</h2>
+        </div>
+        <button id="btn-close-inspirations" type="button" aria-label="Fechar"
+          class="w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Filtros por Categoria -->
+      <div class="px-4 py-2.5 bg-[#0B1120]/60 border-b border-slate-800">
+        <div id="quote-category-bar" class="flex gap-1.5 overflow-x-auto pb-1">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Citação -->
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="bg-[#0B1120] border border-slate-800 rounded-2xl p-5">
+          <span id="quote-cat-badge"
+            class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#D4AF37]/15 text-[#E6C65B] border border-[#D4AF37]/35 mb-3">
+            Categoria
+          </span>
+          <blockquote id="quote-body" class="text-base sm:text-lg text-[#F3EFE6] font-medium leading-relaxed">
+            "Carregando..."
+          </blockquote>
+          <div class="mt-4 pt-3 border-t border-slate-800/90 flex items-center justify-between gap-2">
+            <div>
+              <cite id="quote-author" class="not-italic block text-xs sm:text-sm font-semibold text-[#D4AF37]">
+                Autor
+              </cite>
+              <span id="quote-source-type" class="block text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">
+                Referência
+              </span>
+            </div>
+            <span id="quote-pos" class="text-[11px] text-slate-500 shrink-0">1 / 28</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-new-quote" type="button"
+            class="py-3 px-3 rounded-xl bg-[#0B1120] hover:bg-slate-800 border border-slate-700 text-[#F3EFE6] text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Nova Citação</span>
+          </button>
+
+          <button id="btn-start-exam" type="button"
+            class="py-3 px-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C65B] text-[#0B1120] text-xs font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+            <span>Iniciar Exame</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-5 py-2.5 bg-[#0B1120] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+          <input id="chk-auto-daily-quote" type="checkbox"
+            class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-[#D4AF37] focus:ring-[#D4AF37]" />
+          <span>Exibir 1x ao dia automaticamente</span>
+        </label>
+        <button id="btn-copy-quote" type="button" class="text-[#E6C65B] hover:underline font-semibold">
+          Copiar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: INSTALAR NA TELA INICIAL ==================== -->
+  <div id="modal-install" role="dialog" aria-modal="true" aria-labelledby="install-title" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-box w-full max-w-md bg-[#131C31] border border-[#D4AF37]/45 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#0B1120] border-b border-slate-800 flex items-center justify-between">
+        <h2 id="install-title" class="font-serif text-base font-bold text-[#F3EFE6]">Instalar Opus no Celular</h2>
+        <button id="btn-close-install" type="button" aria-label="Fechar"
+          class="w-9 h-9 rounded-lg bg-slate-800/80 text-slate-300 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <p>
+          Adicione o <strong class="text-[#F3EFE6]">Opus</strong> à tela inicial para abrir em tela cheia, sem barra do navegador e com acesso imediato offline:
+        </p>
+
+        <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3.5 space-y-2">
+          <div class="font-bold text-[#E6C65B] flex items-center gap-1.5">
+            <span>iPhone / iPad (Safari):</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-300">
+            <li>Toque no ícone de <strong class="text-white">Compartilhar</strong> (quadrado com seta para cima na barra inferior).</li>
+            <li>Role a lista e toque em <strong class="text-white">"Adicionar à Tela de Início"</strong>.</li>
+            <li>Confirme tocando em <strong class="text-[#E6C65B]">Adicionar</strong> no canto superior direito.</li>
+          </ol>
+        </div>
+
+        <div class="bg-[#0B1120] border border-slate-800 rounded-xl p-3.5 space-y-2">
+          <div class="font-bold text-[#E6C65B] flex items-center gap-1.5">
+            <span>Android (Chrome / Edge):</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-300">
+            <li>Toque no menu de <strong class="text-white">três pontinhos (⋮)</strong> no canto superior direito.</li>
+            <li>Toque em <strong class="text-white">"Adicionar à tela inicial"</strong> ou <strong class="text-white">"Instalar aplicativo"</strong>.</li>
+          </ol>
+        </div>
+
+        <button id="btn-done-install" type="button"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C65B] text-[#0B1120] font-bold text-xs">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: BACKUP & PORTABILIDADE ==================== -->
+  <div id="modal-backup" role="dialog" aria-modal="true" aria-labelledby="backup-title" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-box w-full max-w-md bg-[#131C31] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-3.5 bg-[#0B1120] border-b border-slate-800 flex items-center justify-between">
+        <h2 id="backup-title" class="font-serif text-base font-bold text-[#F3EFE6]">Backup & Dados Locais</h2>
+        <button id="btn-close-backup" type="button" aria-label="Fechar"
+          class="w-9 h-9 rounded-lg bg-slate-800/80 text-slate-300 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs text-slate-300">
+        <p class="leading-relaxed">
+          Seus registros ficam no aparelho. O Opus não usa login, servidor, analytics ou coleta de dados. Exporte um backup <code class="text-[#E6C65B]">.json</code> regularmente para não depender do cache do navegador.
+        </p>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <button id="btn-export-json" type="button"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C65B] text-[#0B1120] font-bold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Exportar Backup (.json)
+          </button>
+
+          <label for="input-import-json"
+            class="w-full py-3 px-4 rounded-xl bg-[#0B1120] hover:bg-slate-800 border border-slate-700 text-[#F3EFE6] font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition">
+            <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Importar Backup (.json)
+          </label>
+          <input type="file" id="input-import-json" accept=".json,application/json" class="hidden" />
+        </div>
+
+        <div class="pt-3 border-t border-slate-800 space-y-2.5">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Simulação & Reset
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button id="btn-seed-demo" type="button"
+              class="py-2.5 px-3 rounded-xl bg-[#0B1120] hover:bg-slate-800 border border-[#D4AF37]/40 text-[#E6C65B] font-semibold">
+              Preencher Exemplo
+            </button>
+            <button id="btn-clear-start" type="button"
+              class="py-2.5 px-3 rounded-xl bg-[#0B1120] hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold">
+              Começar do zero
+            </button>
+            <button id="btn-reset-prompt" type="button"
+              class="py-2.5 px-3 rounded-xl bg-[#0B1120] hover:bg-rose-950/40 border border-rose-500/40 text-rose-400 font-semibold">
+              Resetar Tudo
+            </button>
+          </div>
+
+          <!-- Confirmação Inline Segura -->
+          <div id="reset-confirm-box" class="hidden p-3 rounded-xl bg-rose-950/50 border border-rose-500/50 space-y-2">
+            <p class="text-rose-200">
+              Tem certeza? Isso apagará todos os dias, notas e revisões e restaurará as metas padrão.
+            </p>
+            <div class="flex gap-2">
+              <button id="btn-reset-confirm" type="button"
+                class="flex-1 py-2 rounded-lg bg-rose-600 text-white font-bold">
+                Confirmar Reset
+              </button>
+              <button id="btn-reset-cancel" type="button"
+                class="flex-1 py-2 rounded-lg bg-slate-800 text-slate-200 font-semibold">
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== ONBOARDING ==================== -->
+  <div id="modal-onboarding" role="dialog" aria-modal="true" aria-labelledby="onboarding-title"
+    class="hidden fixed inset-0 z-[60] bg-slate-950/95 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-box w-full max-w-md bg-[#131C31] border border-[#D4AF37]/45 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-[#0B1120] border-b border-slate-800">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-[#D4AF37] font-bold">Primeiros passos</span>
+            <h2 id="onboarding-title" class="font-serif text-lg font-bold text-[#F3EFE6]">Bem-vindo ao Opus</h2>
+          </div>
+          <span id="onboarding-step-label" class="text-xs text-slate-400">1 de 3</span>
+        </div>
+        <div class="flex gap-1.5 mt-3" aria-hidden="true">
+          <span class="onboarding-dot h-1 flex-1 rounded-full bg-[#D4AF37]"></span>
+          <span class="onboarding-dot h-1 flex-1 rounded-full bg-slate-700"></span>
+          <span class="onboarding-dot h-1 flex-1 rounded-full bg-slate-700"></span>
+        </div>
+      </div>
+      <div id="onboarding-content" class="p-5 text-sm text-slate-300 leading-relaxed"></div>
+      <div class="px-5 py-3 bg-[#0B1120] border-t border-slate-800 flex gap-2">
+        <button id="btn-onboarding-back" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 font-semibold">Voltar</button>
+        <button id="btn-onboarding-next" type="button" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C65B] text-[#0B1120] font-bold">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL (5 ABAS) ==================== -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-3.5 pt-4 pb-28">
+
+    <!-- ==================== ABA 1: EXAME DA NOITE ==================== -->
+    <section id="tab-exame" class="space-y-4">
+      <!-- Seletor de Data -->
+      <div class="bg-[#131C31] border border-slate-800 rounded-2xl p-2.5 flex items-center justify-between shadow-sm">
+        <button id="btn-prev-day" type="button" aria-label="Dia anterior"
+          class="w-11 h-11 rounded-xl bg-[#0B1120] hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-[#F3EFE6] active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="text-center flex-1 px-2">
+          <div class="flex items-center justify-center gap-2">
+            <span id="exame-date-title" class="text-sm sm:text-base font-bold text-[#F3EFE6]">Hoje</span>
+            <button id="btn-today" type="button"
+              class="hidden text-[11px] px-2 py-0.5 rounded-md bg-[#D4AF37]/20 text-[#E6C65B] border border-[#D4AF37]/40 font-semibold">
+              Hoje
+            </button>
+          </div>
+          <p id="exame-date-sub" class="text-xs text-slate-400 mt-0.5 capitalize"></p>
+        </div>
+
+        <button id="btn-next-day" type="button" aria-label="Próximo dia"
+          class="w-11 h-11 rounded-xl bg-[#0B1120] hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-[#F3EFE6] active:scale-95 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Placar Dinâmico do Dia -->
+      <div class="bg-gradient-to-br from-[#131C31] to-[#19243E] border border-[#D4AF37]/35 rounded-2xl p-4 shadow-md">
+        <div class="flex items-end justify-between mb-2">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-[#D4AF37] font-bold">Exame da Noite</span>
+            <h2 id="exame-score-headline" class="text-base sm:text-lg font-bold text-[#F3EFE6] mt-0.5">
+              0 / 5 Pilares Honrados
+            </h2>
+          </div>
+          <div class="text-right shrink-0">
+            <span id="exame-score-num" class="text-3xl font-bold text-[#D4AF37]">0</span>
+            <span class="text-sm text-slate-400">/ 5</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-[#0B1120] rounded-full overflow-hidden border border-slate-800">
+          <div id="exame-progress-bar" class="h-full bg-gradient-to-r from-[#B89225] via-[#D4AF37] to-[#E6C65B] transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+
+        <p id="exame-score-subtext" class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          Marque os pilares ou sub-atividades honrados hoje e registre sua ação concreta em uma linha.
+        </p>
+      </div>
+
+      <!-- Lista dos 5 Cards Interativos -->
+      <div id="exame-pillars-list" class="space-y-3.5">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Nota Geral do Exame da Noite -->
+      <div class="bg-[#131C31] border border-slate-800 rounded-2xl p-4">
+        <label for="exame-general-note" class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5 mb-2">
+          <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          Nota Geral do Exame da Noite
+        </label>
+        <textarea id="exame-general-note" rows="3"
+          placeholder="Reflexão livre sobre o dia, aprendizagens, gratidão ou pontos a corrigir amanhã..."
+          class="w-full bg-[#0B1120] border border-slate-800 focus:border-[#D4AF37]/70 rounded-xl p-3 text-sm text-[#F3EFE6] placeholder-slate-500 outline-none resize-none transition"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: METAS POR DISCIPLINA ==================== -->
+    <section id="tab-metas" class="hidden space-y-4">
+      <div class="bg-[#131C31] border border-[#D4AF37]/35 rounded-2xl p-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Direção & Cadência</span>
+        <h2 class="font-serif text-lg font-bold text-[#F3EFE6] mt-0.5">Objetivos por Disciplina</h2>
+        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+          Defina o marco de horizonte, a frequência semanal alvo e as sub-atividades de cada pilar. Todas as alterações são salvas automaticamente.
+        </p>
+      </div>
+
+      <div id="metas-editors-list" class="space-y-4">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: BÚSSOLA ==================== -->
+    <section id="tab-bussola" class="hidden space-y-4">
+      <!-- Pontuação da Semana Atual -->
+      <div class="bg-[#131C31] border border-slate-800 rounded-2xl p-4 shadow-md">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="bussola-week-range" class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+              Últimos 7 dias
+            </span>
+            <h2 id="bussola-diag-title" class="text-base sm:text-lg font-bold text-[#F3EFE6] mt-0.5">
+              Analisando alinhamento...
+            </h2>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-[#0B1120] border border-[#D4AF37]/45 text-right shrink-0">
+            <span id="bussola-week-score" class="text-2xl font-bold text-[#D4AF37]">0</span>
+            <span class="text-xs text-slate-400">/ 35</span>
+          </div>
+        </div>
+        <p id="bussola-diag-desc" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed"></p>
+      </div>
+
+      <!-- Gráfico de Radar Pentagonal em SVG -->
+      <div class="bg-[#131C31] border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+        <div class="w-full flex items-center justify-between mb-1">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            Radar de Equilíbrio (7 Dias)
+          </h3>
+          <span class="text-[11px] text-slate-400">Escala 0 a 7 dias</span>
+        </div>
+
+        <div class="w-full max-w-[330px] aspect-square flex items-center justify-center my-1">
+          <svg id="radar-svg" viewBox="0 0 340 340" class="w-full h-full overflow-visible">
+            <!-- Desenhado via JS -->
+          </svg>
+        </div>
+      </div>
+
+      <!-- Consistência dos Últimos 30 Dias + Meta Semanal X/Y -->
+      <div class="bg-[#131C31] border border-slate-800 rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            Consistência (30 Dias) & Meta Semanal
+          </h3>
+          <span class="text-[11px] text-slate-400">Sem zerar sequências</span>
+        </div>
+
+        <div id="consistency-30d-list" class="space-y-3.5">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Grade Visual dos Últimos 14 Dias -->
+      <div class="bg-[#131C31] border border-slate-800 rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            Últimos 14 Dias
+          </h3>
+          <span class="text-[11px] text-slate-400">Toque para editar o dia</span>
+        </div>
+        <div id="grid-14-days" class="grid grid-cols-7 gap-1.5">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Relatório Mensal para Balanço -->
+      <div class="bg-[#131C31] border border-[#D4AF37]/35 rounded-2xl p-4 space-y-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Balanço Periódico</span>
+          <h3 class="text-sm sm:text-base font-bold text-[#F3EFE6] mt-0.5">Relatório Mensal Consolidado</h3>
+          <p class="text-xs text-slate-300 mt-1">
+            Compila o percentual do mês atual, metas definidas, sub-atividades executadas e ações concretas registradas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="btn-generate-report" type="button"
+            class="py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C65B] text-[#0B1120] font-bold text-xs active:scale-95 transition">
+            Gerar & Copiar Resumo do Mês
+          </button>
+          <button id="btn-copy-report-only" type="button"
+            class="py-2.5 px-3.5 rounded-xl bg-[#0B1120] hover:bg-slate-800 border border-slate-700 text-[#F3EFE6] font-semibold text-xs active:scale-95 transition">
+            Copiar Texto
+          </button>
+        </div>
+
+        <textarea id="monthly-report-output" rows="8" readonly
+          placeholder="Toque em 'Gerar & Copiar Resumo do Mês' para consolidar o balanço deste mês..."
+          class="w-full bg-[#0B1120] border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-200 placeholder-slate-500 outline-none resize-y"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: AJUSTE DE VELAS ==================== -->
+    <section id="tab-velas" class="hidden space-y-4">
+      <div class="bg-gradient-to-br from-[#131C31] to-[#19243E] border border-[#D4AF37]/40 rounded-2xl p-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Revisão Semanal de Domingo</span>
+        <h2 class="font-serif text-lg font-bold text-[#F3EFE6] mt-0.5">Ajuste de Velas</h2>
+        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+          Reserve 15 minutos no domingo para calibrar a direção antes de iniciar uma nova semana.
+        </p>
+      </div>
+
+      <form id="velas-form" class="space-y-3.5">
+        <div>
+          <label for="velas-week-label" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Semana de Referência
+          </label>
+          <input type="text" id="velas-week-label" required
+            class="w-full bg-[#131C31] border border-slate-700 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#F3EFE6] outline-none" />
+        </div>
+
+        <div class="bg-[#131C31] border border-slate-800 rounded-2xl p-4 space-y-4">
+          <div>
+            <label for="v-fe" class="block text-xs font-bold uppercase tracking-wider text-[#D4AF37] mb-1">
+              1. Fé — Direção e Entrega
+            </label>
+            <p class="text-xs text-slate-300 mb-2">
+              Onde exercitei confiança ativa em Deus vs. tentativa de controlar todos os cenários sozinho?
+            </p>
+            <textarea id="v-fe" rows="2" placeholder="Sua reflexão..."
+              class="w-full bg-[#0B1120] border border-slate-800 focus:border-[#D4AF37] rounded-xl p-3 text-sm text-[#F3EFE6] placeholder-slate-500 outline-none resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="v-emocional" class="block text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">
+              2. Emocional — Termômetro de Pressão
+            </label>
+            <p class="text-xs text-slate-300 mb-2">
+              Quais gatilhos de pressão surgiram na semana e como antecipá-los nos próximos dias?
+            </p>
+            <textarea id="v-emocional" rows="2" placeholder="Sua reflexão..."
+              class="w-full bg-[#0B1120] border border-slate-800 focus:border-sky-400 rounded-xl p-3 text-sm text-[#F3EFE6] placeholder-slate-500 outline-none resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="v-guerreiro" class="block text-xs font-bold uppercase tracking-wider text-rose-400 mb-1">
+              3. Guerreiro — Energia e Limites
+            </label>
+            <p class="text-xs text-slate-300 mb-2">
+              O que preciso dizer "não" na próxima semana para proteger minha energia, família e descanso?
+            </p>
+            <textarea id="v-guerreiro" rows="2" placeholder="Sua reflexão..."
+              class="w-full bg-[#0B1120] border border-slate-800 focus:border-rose-400 rounded-xl p-3 text-sm text-[#F3EFE6] placeholder-slate-500 outline-none resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="v-sabio" class="block text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">
+              4. Sábio — Avanços Concretos
+            </label>
+            <p class="text-xs text-slate-300 mb-2">
+              Quais entregáveis concretos concluí em estudo, carreira e finanças?
+            </p>
+            <textarea id="v-sabio" rows="2" placeholder="Sua reflexão..."
+              class="w-full bg-[#0B1120] border border-slate-800 focus:border-emerald-400 rounded-xl p-3 text-sm text-[#F3EFE6] placeholder-slate-500 outline-none resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="v-artista" class="block text-xs font-bold uppercase tracking-wider text-purple-400 mb-1">
+              5. Artista — Serviço e Leveza
+            </label>
+            <p class="text-xs text-slate-300 mb-2">
+              Como servi com meus dons e quais momentos de leveza e criação cultivei?
+            </p>
+            <textarea id="v-artista" rows="2" placeholder="Sua reflexão..."
+              class="w-full bg-[#0B1120] border border-slate-800 focus:border-purple-400 rounded-xl p-3 text-sm text-[#F3EFE6] placeholder-slate-500 outline-none resize-none"></textarea>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#D4AF37] to-[#E6C65B] text-[#0B1120] font-bold text-sm shadow-lg active:scale-[0.99] transition">
+          Salvar Revisão da Semana
+        </button>
+      </form>
+
+      <!-- Histórico Colapsável -->
+      <div class="pt-2 space-y-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          Revisões Anteriores Salvas
+        </h3>
+        <div id="velas-history-list" class="space-y-3">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 5: FUNDAMENTOS ==================== -->
+    <section id="tab-fundamentos" class="hidden space-y-4">
+      <div class="bg-gradient-to-br from-[#131C31] to-[#19243E] border border-[#D4AF37]/40 rounded-2xl p-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Filosofia & Espiritualidade</span>
+        <h2 class="font-serif text-lg font-bold text-[#F3EFE6] mt-0.5">O Porquê de Cada Disciplina</h2>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          O desenvolvimento integral evita que o crescimento em uma única área atrofie as demais. Consulte a essência, o risco do desequilíbrio e a regra de bolso de cada pilar.
+        </p>
+      </div>
+
+      <div id="fundamentos-cards-list" class="space-y-3.5">
+        <!-- Renderizado via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== TOAST DISCRETO INFERIOR ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="px-4 py-2 rounded-full bg-[#131C31] border border-[#D4AF37]/65 text-xs font-semibold text-[#F3EFE6] shadow-2xl flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-msg">Salvo</span>
+    </div>
+  </div>
+
+  <!-- ==================== NAVEGAÇÃO INFERIOR (5 ABAS) ==================== -->
+  <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-30 bg-[#0B1120]/95 backdrop-blur-md border-t border-slate-800/90 px-1.5 py-1.5">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1">
+      <button type="button" data-tab="exame" aria-current="page"
+        class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[#D4AF37] bg-[#D4AF37]/15 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] font-semibold">Exame</span>
+      </button>
+
+      <button type="button" data-tab="metas"
+        class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-[#F3EFE6] transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] font-semibold">Metas</span>
+      </button>
+
+      <button type="button" data-tab="bussola"
+        class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-[#F3EFE6] transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] font-semibold">Bússola</span>
+      </button>
+
+      <button type="button" data-tab="velas"
+        class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-[#F3EFE6] transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] font-semibold">Velas</span>
+      </button>
+
+      <button type="button" data-tab="fundamentos"
+        class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-[#F3EFE6] transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="text-[10px] sm:text-[11px] font-semibold">Fundamentos</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'opus_v2_data';
+
+
+      // ==================== DEFINIÇÃO DOS 5 PILARES & FUNDAMENTOS ====================
+      const PILLAR_DEFS = [
+        {
+          id: 'fe',
+          name: 'Fé',
+          subtitle: 'Ancoragem & Propósito',
+          color: '#D4AF37',
+          badgeClass: 'text-[#E6C65B] bg-[#D4AF37]/15 border-[#D4AF37]/40',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-6-13h12" /></svg>`,
+          foundations: {
+            concept: 'Nos ensinamentos de Jesus, a fé não é passividade teórica, mas convicção ativa e alinhamento com o que é eterno — a casa edificada sobre a rocha (Mateus 7:24). Na tradição da cavalaria (Ramon Llull), é a vocação que subordina a força e o intelecto a um propósito maior que o próprio ego.',
+            why: 'Sem a Fé como norte, o esforço diário vira ativismo vazio e o controle pessoal se transforma em ansiedade. Para quem lidera e ensina, o cuidado essencial é separar o altar pessoal (silêncio, oração e escuta sem pauta) da rotina de serviço.',
+            goldenRule: 'Alimente o altar secreto antes de subir ao púlpito ou assumir o comando do dia.'
+          }
+        },
+        {
+          id: 'emocional',
+          name: 'Emocional',
+          subtitle: 'Mansidão & Temperança',
+          color: '#38BDF8',
+          badgeClass: 'text-sky-300 bg-sky-500/15 border-sky-400/40',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5.25-3.5 8.75-8 10-4.5-1.25-8-4.75-8-10V7l8-4z" /></svg>`,
+          foundations: {
+            concept: 'A mansidão bíblica (praus) significa força treinada sob domínio próprio — como um cavalo de guerra que obedece à rédea sem perder potência. No estoicismo de Marco Aurélio e Sêneca, é a cidadela interior que distingue os fatos externos do julgamento que fazemos sobre eles.',
+            why: 'Sem inteligência emocional, a competência técnica e a coragem se desgastam em reatividade, rispidez sob pressão e fadiga de alerta. Desenvolver este pilar blinda a paz da família contra o ruído das crises profissionais.',
+            goldenRule: 'Respire por 10 segundos antes de abrir o microfone ou responder sob pressão; quem governa a voz governa a sala.'
+          }
+        },
+        {
+          id: 'guerreiro',
+          name: 'Guerreiro',
+          subtitle: 'Disciplina, Corpo & Proteção',
+          color: '#FB7185',
+          badgeClass: 'text-rose-300 bg-rose-500/15 border-rose-400/40',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2" /></svg>`,
+          foundations: {
+            concept: 'O arquétipo do Guerreiro une vigor físico (Annamaya Kosha), coragem moral para defender o que é justo e disposição de sacrifício pelos seus (João 15:13). Envolve tanto a resistência no tatame quanto a sabedoria tática de saber quando baixar a armadura.',
+            why: 'Sem a disciplina do Guerreiro, boas intenções e grandes ideias não se sustentam na prática. Por outro lado, o guerreiro que nunca descansa esgota sua reserva vital; por isso, treino, sono e limites claros fazem parte da mesma disciplina.',
+            goldenRule: 'Mantenha o corpo afiado e a guarda firme no dever, mas tire a armadura ao cruzar a porta de casa.'
+          }
+        },
+        {
+          id: 'sabio',
+          name: 'Sábio',
+          subtitle: 'Prudência, Estratégia & Mordomia',
+          color: '#34D399',
+          badgeClass: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/40',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`,
+          foundations: {
+            concept: 'Jesus exortou à prudência ("prudentes como as serpentes") e ao cálculo de custo antes de erguer uma torre (Lucas 14:28). O Sábio integra aprendizado contínuo, visão sistêmica, domínio técnico, idiomas e mordomia financeira disciplinada no longo prazo.',
+            why: 'Como ensinava Ramon Llull, a força sem sabedoria degenera em tirania ou desperdício de energia. Desenvolver o Sábio transforma esforço bruto em avanço estratégico, protege o patrimônio familiar e vence a dispersão de frentes.',
+            goldenRule: 'Troque a dispersão pelo foco único: conclua uma obra sólida antes de abrir dez frentes.'
+          }
+        },
+        {
+          id: 'artista',
+          name: 'Artista',
+          subtitle: 'Beleza, Expressão & Contemplação',
+          color: '#C084FC',
+          badgeClass: 'text-purple-300 bg-purple-500/15 border-purple-400/40',
+          icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" /></svg>`,
+          foundations: {
+            concept: 'Na Paideia grega e na cultura samurai (Bunbu-ryōdō), a música, a poesia e a dramaturgia harmonizam a alma. Jesus ensinou a contemplar os lírios do campo (Mateus 6:28) e a multiplicar os talentos recebidos (Mateus 25) com criatividade e verdade.',
+            why: 'Sem o Artista, a vida se reduz a utilitarismo seco, métricas e rigidez operacional. A música, o canto, o teatro e a contemplação sem telas devolvem leveza ao raciocínio lógico e expressam verdades que a razão sozinha não alcança.',
+            goldenRule: 'Não enterre seus talentos na rotina: cultive a beleza como serviço e como respiro da alma.'
+          }
+        }
+      ];
+
+      // Metas Iniciais Pré-populadas
+      const DEFAULT_GOALS = {
+        fe: { horizon: 'Definir uma prática de propósito e reflexão', weeklyTarget: 5, subActivities: ['Reflexão / Silêncio', 'Leitura', 'Serviço'] },
+        emocional: { horizon: 'Responder com clareza e equilíbrio', weeklyTarget: 5, subActivities: ['Pausa consciente', 'Presença', 'Registro emocional'] },
+        guerreiro: { horizon: 'Cuidar do corpo e respeitar limites', weeklyTarget: 4, subActivities: ['Movimento', 'Treino', 'Descanso'] },
+        sabio: { horizon: 'Avançar em aprendizado e organização', weeklyTarget: 5, subActivities: ['Estudo', 'Trabalho profundo', 'Finanças'] },
+        artista: { horizon: 'Cultivar expressão e contemplação', weeklyTarget: 3, subActivities: ['Criação', 'Cultura', 'Natureza'] }
+      };
+
+      // ==================== COLEÇÃO DE 28 INSPIRAÇÕES DIÁRIAS ====================
+      const QUOTES = [
+        // Evangelhos & Bíblia (7)
+        {
+          category: 'Evangelhos & Bíblia',
+          text: 'Todo aquele, pois, que ouve estas minhas palavras e as pratica será comparado a um homem prudente que edificou a sua casa sobre a rocha.',
+          author: 'Jesus — Mateus 7:24'
+        },
+        {
+          category: 'Evangelhos & Bíblia',
+          text: 'Bem-aventurados os mansos, porque herdarão a terra. (Mansidão: força treinada sob domínio próprio, nunca fraqueza.)',
+          author: 'Jesus — Mateus 5:5'
+        },
+        {
+          category: 'Evangelhos & Bíblia',
+          text: 'Amarás o Senhor, teu Deus, de todo o teu coração, de toda a tua alma, de todo o teu entendimento e de todas as tuas forças.',
+          author: 'Jesus — Marcos 12:30'
+        },
+        {
+          category: 'Evangelhos & Bíblia',
+          text: 'Pois qual de vós, pretendendo construir uma torre, não se assenta primeiro para calcular a despesa e verificar se tem os meios para a concluir?',
+          author: 'Jesus — Lucas 14:28'
+        },
+        {
+          category: 'Evangelhos & Bíblia',
+          text: 'Muito bem, servo bom e fiel; foste fiel no pouco, sobre o muito te colocarei.',
+          author: 'Jesus — Mateus 25:21'
+        },
+        {
+          category: 'Evangelhos & Bíblia',
+          text: 'Não andeis ansiosos pelo dia de amanhã, pois o amanhã trará os seus cuidados; basta ao dia o seu próprio mal.',
+          author: 'Jesus — Mateus 6:34'
+        },
+        {
+          category: 'Evangelhos & Bíblia',
+          text: 'Sede prudentes como as serpentes e simples como as pombas.',
+          author: 'Jesus — Mateus 10:16'
+        },
+
+        // Estoicismo (7)
+        {
+          category: 'Estoicismo',
+          text: 'Você tem poder sobre a sua mente — não sobre os eventos externos. Perceba isso e você encontrará a sua força.',
+          author: 'Marco Aurélio — Meditações'
+        },
+        {
+          category: 'Estoicismo',
+          text: 'A melhor vingança é não se tornar semelhante àquele que praticou a injustiça.',
+          author: 'Marco Aurélio — Meditações'
+        },
+        {
+          category: 'Estoicismo',
+          text: 'Não é que tenhamos pouco tempo de vida, mas que desperdiçamos muito dele. A vida é suficientemente longa para grandes realizações se for bem empregada.',
+          author: 'Sêneca — Sobre a Brevidade da Vida'
+        },
+        {
+          category: 'Estoicismo',
+          text: 'Sofremos mais na imaginação do que na realidade.',
+          author: 'Sêneca — Cartas a Lucílio'
+        },
+        {
+          category: 'Estoicismo',
+          text: 'Não são as coisas que perturbam os homens, mas a opinião que eles têm sobre as coisas.',
+          author: 'Epicteto — Enchiridion'
+        },
+        {
+          category: 'Estoicismo',
+          text: 'Nenhuma coisa grande surge de repente; até mesmo uma uva ou um figo precisa de tempo para amadurecer.',
+          author: 'Epicteto — Discursos'
+        },
+        {
+          category: 'Estoicismo',
+          text: 'Quando te levantares pela manhã, dize a ti mesmo: hoje encontrarei pessoas precipitadas, ingratas ou desorganizadas — e nada disso me tirará a serenidade.',
+          author: 'Marco Aurélio — Meditações'
+        },
+
+        // Filosofia Clássica (7)
+        {
+          category: 'Filosofia Clássica',
+          text: 'A primeira e maior vitória é conquistar a si mesmo; ser conquistado por si mesmo é a mais vergonhosa de todas as derrotas.',
+          author: 'Platão — As Leis'
+        },
+        {
+          category: 'Filosofia Clássica',
+          text: 'Somos o que fazemos repetidamente. A excelência, portanto, não é um ato, mas um hábito.',
+          author: 'Aristóteles — Ética a Nicômaco'
+        },
+        {
+          category: 'Filosofia Clássica',
+          text: 'A força física sem sabedoria degenera em tirania; o cavaleiro deve cultivar tanto o julgamento quanto a coragem.',
+          author: 'Ramon Llull — O Livro da Ordem de Cavalaria'
+        },
+        {
+          category: 'Filosofia Clássica',
+          text: 'A coragem é a primeira das qualidades humanas, porque é a qualidade que garante todas as outras.',
+          author: 'Aristóteles'
+        },
+        {
+          category: 'Filosofia Clássica',
+          text: 'A educação integral exige harmonia entre a disciplina do corpo, a clareza da razão e a sensibilidade pela beleza.',
+          author: 'Ideal da Paideia Grega'
+        },
+        {
+          category: 'Filosofia Clássica',
+          text: 'Não basta saber o que é justo; é preciso ter firmeza de caráter para sustentá-lo quando todos recuam.',
+          author: 'Tradição Clássica'
+        },
+        {
+          category: 'Filosofia Clássica',
+          text: 'Os dois caminhos da pena e da espada devem caminhar juntos: o guerreiro estuda a filosofia e o sábio treina a disciplina.',
+          author: 'Princípio Bunbu-ryōdō'
+        },
+
+        // Simplicidade & Constância (7)
+        {
+          category: 'Simplicidade & Constância',
+          text: 'Paz de espírito vale mais do que qualquer discussão ganha. Separe o que está sob o seu governo do que é apenas ruído.',
+          author: 'Princípio de Serenidade'
+        },
+        {
+          category: 'Simplicidade & Constância',
+          text: 'O que constrói patrimônio, saúde e caráter não é a intensidade de um dia isolado, mas a constância silenciosa de anos.',
+          author: 'Princípio do Longo Prazo'
+        },
+        {
+          category: 'Simplicidade & Constância',
+          text: 'Trabalhe, poupe com disciplina, aporte no que tem valor e deixe o tempo fazer o trabalho pesado sem ansiedade.',
+          author: 'Simplicidade Financeira'
+        },
+        {
+          category: 'Simplicidade & Constância',
+          text: 'O vento apaga uma vela e alimenta uma fogueira. Seja antifrágil: use a pressão para fortalecer sua estrutura.',
+          author: 'Princípio da Antifragilidade'
+        },
+        {
+          category: 'Simplicidade & Constância',
+          text: 'Antes de responder sob tensão, respire por dez segundos. Quem governa a própria voz governa a sala.',
+          author: 'Regra de Autodomínio'
+        },
+        {
+          category: 'Simplicidade & Constância',
+          text: 'Simplifique suas frentes: concluir uma obra sólida vale mais do que iniciar dez projetos dispersos.',
+          author: 'Princípio do Foco Único'
+        },
+        {
+          category: 'Simplicidade & Constância',
+          text: 'Não se compare com ninguém além de quem você era ontem. Pequenos avanços diários vencem qualquer salto improvisado.',
+          author: 'Princípio da Constância'
+        }
+      ];
+
+      // As referências são separadas entre trechos, paráfrases e princípios autorais.
+      QUOTES.forEach((q) => {
+        q.sourceType = q.category === 'Evangelhos & Bíblia' ? 'Trecho bíblico'
+          : q.category === 'Simplicidade & Constância' ? 'Princípio Opus'
+          : 'Paráfrase inspirada';
+      });
+
+      // ==================== ESTADO DO APLICATIVO ====================
+      let state = {
+        goals: JSON.parse(JSON.stringify(DEFAULT_GOALS)),
+        days: {},
+        reviews: [],
+        schemaVersion: 3,
+        settings: {
+          autoShowInspiration: true,
+          lastInspirationDate: '',
+          onboardingCompleted: false
+        }
+      };
+
+      let selectedDate = getTodayISO();
+      let activeCategory = 'Todas';
+      let currentQuoteIdx = 0;
+      let deferredInstallPrompt = null;
+      let saveBadgeTimer = null;
+      let toastTimer = null;
+      let persistTimer = null;
+      let onboardingStep = 0;
+      let lastFocusedElement = null;
+
+      // ==================== UTILITÁRIOS DE DATA ====================
+      function formatDateISO(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseDateISO(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d, 12, 0, 0);
+      }
+
+      function getTodayISO() {
+        return formatDateISO(new Date());
+      }
+
+      function addDaysISO(iso, delta) {
+        const d = parseDateISO(iso);
+        d.setDate(d.getDate() + delta);
+        return formatDateISO(d);
+      }
+
+      function formatFriendlyDate(iso) {
+        const today = getTodayISO();
+        const yesterday = addDaysISO(today, -1);
+        const tomorrow = addDaysISO(today, 1);
+
+        const d = parseDateISO(iso);
+        const weekday = d.toLocaleDateString('pt-BR', { weekday: 'long' });
+        const full = d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+        let title = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        if (iso === today) title = 'Hoje';
+        else if (iso === yesterday) title = 'Ontem';
+        else if (iso === tomorrow) title = 'Amanhã';
+
+        return { title, sub: `${weekday}, ${full}` };
+      }
+
+      function getTimeHHMM() {
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ==================== PERSISTÊNCIA VERSIONADA ====================
+      const SCHEMA_VERSION = 3;
+      const IDB_NAME = 'opus_v21_storage';
+      const IDB_STORE = 'app_state';
+      let idbPromise = null;
+
+      function createEmptyDay() {
+        const day = { pillars: {}, note: '' };
+        PILLAR_DEFS.forEach((p) => { day.pillars[p.id] = { done: false, subs: [], action: '' }; });
+        return day;
+      }
+
+      function ensureDayStructure(iso) {
+        if (!state.days[iso]) state.days[iso] = createEmptyDay();
+        const day = state.days[iso];
+        if (!day.pillars || typeof day.pillars !== 'object') day.pillars = {};
+        PILLAR_DEFS.forEach((p) => {
+          const current = day.pillars[p.id] || {};
+          day.pillars[p.id] = {
+            done: Boolean(current.done),
+            subs: Array.isArray(current.subs) ? current.subs.filter((x) => typeof x === 'string').slice(0, 50) : [],
+            action: typeof current.action === 'string' ? current.action.slice(0, 1000) : ''
+          };
+        });
+        if (typeof day.note !== 'string') day.note = '';
+        day.note = day.note.slice(0, 5000);
+        return day;
+      }
+
+      function sanitizeState(input) {
+        const clean = {
+          schemaVersion: SCHEMA_VERSION,
+          goals: JSON.parse(JSON.stringify(DEFAULT_GOALS)),
+          days: {},
+          reviews: [],
+          settings: { autoShowInspiration: true, lastInspirationDate: '', onboardingCompleted: false }
+        };
+        if (!input || typeof input !== 'object') return clean;
+        PILLAR_DEFS.forEach((p) => {
+          const source = input.goals?.[p.id];
+          if (source && typeof source === 'object') {
+            clean.goals[p.id].horizon = typeof source.horizon === 'string' ? source.horizon.slice(0, 300) : clean.goals[p.id].horizon;
+            const target = Number(source.weeklyTarget);
+            clean.goals[p.id].weeklyTarget = Number.isFinite(target) ? Math.min(7, Math.max(1, target)) : clean.goals[p.id].weeklyTarget;
+            if (Array.isArray(source.subActivities)) {
+              clean.goals[p.id].subActivities = source.subActivities.filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim().slice(0, 100)).slice(0, 30);
+            }
+          }
+        });
+        if (input.days && typeof input.days === 'object' && !Array.isArray(input.days)) {
+          Object.entries(input.days).slice(0, 5000).forEach(([iso, rawDay]) => {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !rawDay || typeof rawDay !== 'object') return;
+            clean.days[iso] = rawDay;
+            const day = clean.days[iso];
+            if (!day.pillars || typeof day.pillars !== 'object') day.pillars = {};
+            PILLAR_DEFS.forEach((p) => {
+              const x = day.pillars[p.id] || {};
+              day.pillars[p.id] = {
+                done: Boolean(x.done),
+                subs: Array.isArray(x.subs) ? x.subs.filter((v) => typeof v === 'string').slice(0, 50) : [],
+                action: typeof x.action === 'string' ? x.action.slice(0, 1000) : ''
+              };
+            });
+            day.note = typeof day.note === 'string' ? day.note.slice(0, 5000) : '';
+          });
+        }
+        if (Array.isArray(input.reviews)) {
+          clean.reviews = input.reviews.filter((r) => r && typeof r === 'object').slice(0, 500).map((r) => ({
+            id: Number(r.id) || Date.now(), weekLabel: typeof r.weekLabel === 'string' ? r.weekLabel.slice(0, 200) : 'Revisão semanal',
+            savedAt: typeof r.savedAt === 'string' ? r.savedAt.slice(0, 80) : '',
+            fe: typeof r.fe === 'string' ? r.fe.slice(0, 5000) : '', emocional: typeof r.emocional === 'string' ? r.emocional.slice(0, 5000) : '',
+            guerreiro: typeof r.guerreiro === 'string' ? r.guerreiro.slice(0, 5000) : '', sabio: typeof r.sabio === 'string' ? r.sabio.slice(0, 5000) : '', artista: typeof r.artista === 'string' ? r.artista.slice(0, 5000) : ''
+          }));
+        }
+        if (input.settings && typeof input.settings === 'object') {
+          clean.settings.autoShowInspiration = input.settings.autoShowInspiration !== false;
+          clean.settings.lastInspirationDate = typeof input.settings.lastInspirationDate === 'string' ? input.settings.lastInspirationDate : '';
+          clean.settings.onboardingCompleted = Boolean(input.settings.onboardingCompleted);
+        }
+        return clean;
+      }
+
+      function openStateDB() {
+        if (idbPromise) return idbPromise;
+        idbPromise = new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB indisponível'));
+          const request = indexedDB.open(IDB_NAME, 1);
+          request.onupgradeneeded = () => request.result.createObjectStore(IDB_STORE);
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+        return idbPromise;
+      }
+
+      async function readIndexedState() {
+        const db = await openStateDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get('state');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function writeIndexedState(value) {
+        const db = await openStateDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(value, 'state');
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function loadState() {
+        let persisted = null;
+        try { persisted = await readIndexedState(); } catch (e) {}
+        if (!persisted) {
+          try {
+            const legacy = localStorage.getItem(STORAGE_KEY);
+            if (legacy) persisted = JSON.parse(legacy);
+          } catch (e) { console.warn('Estado local legado inválido:', e); }
+        }
+        state = sanitizeState(persisted || state);
+        try { await writeIndexedState(state); } catch (e) { /* fallback abaixo */ }
+        updateSaveBadge(`Salvo ✓ (${getTimeHHMM()})`, false);
+      }
+
+      function updateSaveBadge(label, isSaving) {
+        const badge = document.getElementById('save-badge');
+        const dot = document.getElementById('save-dot');
+        const text = document.getElementById('save-text');
+        text.textContent = label;
+        badge.className = isSaving
+          ? 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-950/70 text-[#E6C65B] border border-[#D4AF37]/40 transition-colors'
+          : 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-950/60 text-emerald-300 border border-emerald-500/35 transition-colors';
+        dot.className = isSaving ? 'w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse' : 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+      }
+
+      async function persistNow(notifyToast = false, toastMessage = '') {
+        updateSaveBadge('Salvando...', true);
+        const snapshot = sanitizeState(state);
+        state = snapshot;
+        try {
+          await writeIndexedState(snapshot);
+        } catch (err) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot)); }
+          catch (fallbackErr) { updateSaveBadge('Erro ao salvar', true); showToast('Aviso: não foi possível salvar localmente. Exporte um backup.'); return; }
+        }
+        clearTimeout(saveBadgeTimer);
+        saveBadgeTimer = setTimeout(() => updateSaveBadge(`Salvo ✓ (${getTimeHHMM()})`, false), 180);
+        if (notifyToast && toastMessage) showToast(toastMessage);
+      }
+
+      function schedulePersist() {
+        clearTimeout(persistTimer);
+        updateSaveBadge('Alterações pendentes…', true);
+        persistTimer = setTimeout(() => persistNow(false), 450);
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', 'translate-y-2'); }, 2200);
+      }
+
+      // ==================== CÁLCULOS DE PROGRESSO ====================
+      function getDayScore(iso) {
+        const d = state.days[iso];
+        if (!d || !d.pillars) return 0;
+        return PILLAR_DEFS.reduce((sum, p) => sum + (d.pillars[p.id]?.done ? 1 : 0), 0);
+      }
+
+      // Retorna os 7 dias da semana corrente (Domingo a Sábado) contendo selectedDate ou hoje
+      function getCurrentWeekDates(baseIso = getTodayISO()) {
+        const d = parseDateISO(baseIso);
+        const dayOfWeek = d.getDay(); // 0 = Domingo
+        const sunday = new Date(d);
+        sunday.setDate(d.getDate() - dayOfWeek);
+
+        const list = [];
+        for (let i = 0; i < 7; i++) {
+          const cur = new Date(sunday);
+          cur.setDate(sunday.getDate() + i);
+          list.push(formatDateISO(cur));
+        }
+        return list;
+      }
+
+      function getPillarWeeklyCount(pillarId, baseIso = getTodayISO()) {
+        const weekDates = getCurrentWeekDates(baseIso);
+        return weekDates.reduce((acc, iso) => {
+          return acc + (state.days[iso]?.pillars?.[pillarId]?.done ? 1 : 0);
+        }, 0);
+      }
+
+      function getLastNDaysISO(n, endIso = getTodayISO()) {
+        const list = [];
+        for (let i = n - 1; i >= 0; i--) {
+          list.push(addDaysISO(endIso, -i));
+        }
+        return list;
+      }
+
+      // ==================== MODAL 1: INSPIRAÇÕES DIÁRIAS ====================
+      function getFilteredQuotes() {
+        if (activeCategory === 'Todas') return QUOTES;
+        return QUOTES.filter((q) => q.category === activeCategory);
+      }
+
+      function renderQuoteCategoryButtons() {
+        const cats = ['Todas', 'Evangelhos & Bíblia', 'Estoicismo', 'Filosofia Clássica', 'Simplicidade & Constância'];
+        const bar = document.getElementById('quote-category-bar');
+
+        bar.innerHTML = cats.map((cat) => {
+          const isActive = cat === activeCategory;
+          const cls = isActive
+            ? 'bg-[#D4AF37] text-[#0B1120] font-bold border-[#E6C65B]'
+            : 'bg-[#131C31] text-slate-300 hover:text-white border-slate-700 font-medium';
+          return `
+            <button type="button" data-qcat="${cat}"
+              class="whitespace-nowrap px-3 py-1.5 rounded-lg border text-xs transition ${cls}">
+              ${cat}
+            </button>
+          `;
+        }).join('');
+
+        bar.querySelectorAll('button[data-qcat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-qcat');
+            currentQuoteIdx = 0;
+            renderQuoteCategoryButtons();
+            renderQuoteDisplay();
+          });
+        });
+      }
+
+      function renderQuoteDisplay() {
+        const list = getFilteredQuotes();
+        if (list.length === 0) return;
+        if (currentQuoteIdx >= list.length) currentQuoteIdx = 0;
+
+        const q = list[currentQuoteIdx];
+        document.getElementById('quote-cat-badge').textContent = q.category;
+        document.getElementById('quote-body').textContent = `"${q.text}"`;
+        document.getElementById('quote-author').textContent = q.author;
+        document.getElementById('quote-source-type').textContent = q.sourceType || 'Referência';
+        document.getElementById('quote-pos').textContent = `${currentQuoteIdx + 1} / ${list.length}`;
+      }
+
+      function openInspirations(dailyPick = false) {
+        if (dailyPick) {
+          const now = new Date();
+          const start = new Date(now.getFullYear(), 0, 0);
+          const dayOfYear = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+          activeCategory = 'Todas';
+          currentQuoteIdx = dayOfYear % QUOTES.length;
+        }
+        document.getElementById('chk-auto-daily-quote').checked = Boolean(state.settings.autoShowInspiration);
+        renderQuoteCategoryButtons();
+        renderQuoteDisplay();
+        document.getElementById('modal-inspirations').classList.remove('hidden');
+      }
+
+      function closeInspirations() {
+        document.getElementById('modal-inspirations').classList.add('hidden');
+      }
+
+      function checkAutoDailyInspiration() {
+        const today = getTodayISO();
+        if (state.settings.autoShowInspiration && state.settings.lastInspirationDate !== today) {
+          state.settings.lastInspirationDate = today;
+          persistNow(false);
+          openInspirations(true);
+        }
+      }
+
+      // ==================== ABA 1: EXAME DA NOITE ====================
+      function renderExameTab() {
+        const dayRecord = ensureDayStructure(selectedDate);
+        const { title, sub } = formatFriendlyDate(selectedDate);
+
+        document.getElementById('exame-date-title').textContent = title;
+        document.getElementById('exame-date-sub').textContent = sub;
+
+        const btnToday = document.getElementById('btn-today');
+        if (selectedDate !== getTodayISO()) btnToday.classList.remove('hidden');
+        else btnToday.classList.add('hidden');
+
+        const score = getDayScore(selectedDate);
+        document.getElementById('exame-score-headline').textContent = `${score} / 5 Pilares Honrados`;
+        document.getElementById('exame-score-num').textContent = score;
+        document.getElementById('exame-progress-bar').style.width = `${(score / 5) * 100}%`;
+
+        const subtext = document.getElementById('exame-score-subtext');
+        if (score === 0) {
+          subtext.textContent = 'Toque no botão de conclusão ou em uma sub-atividade para registrar seu avanço hoje.';
+        } else if (score <= 2) {
+          subtext.textContent = 'Eixo mantido na base. Mesmo em dias corridos, honrar o essencial impede a dispersão.';
+        } else if (score <= 4) {
+          subtext.textContent = 'Dia firme e produtivo. Veja qual disciplina ainda pode receber atenção antes de dormir.';
+        } else {
+          subtext.textContent = 'Obra plena hoje: Fé, Emoção, Corpo, Sabedoria e Arte caminharam em harmonia.';
+        }
+
+        const listEl = document.getElementById('exame-pillars-list');
+        listEl.innerHTML = PILLAR_DEFS.map((p) => {
+          const pData = dayRecord.pillars[p.id];
+          const goal = state.goals[p.id];
+          const weekDone = getPillarWeeklyCount(p.id, selectedDate);
+          const weekTarget = goal.weeklyTarget || 5;
+          const weekPct = Math.min(100, Math.round((weekDone / weekTarget) * 100));
+
+          const cardBorder = pData.done
+            ? 'bg-gradient-to-br from-[#131C31] to-[#1A2642] border-[#D4AF37]/75 shadow-md shadow-[#D4AF37]/10'
+            : 'bg-[#131C31] border-slate-800';
+
+          const toggleBtnStyle = pData.done
+            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60 font-bold'
+            : 'bg-[#0B1120] text-slate-300 hover:text-white border-slate-700 font-semibold';
+
+          // Chips de sub-atividades (inclui as configuradas + eventuais antigas marcadas)
+          const allSubs = Array.from(new Set([...goal.subActivities, ...pData.subs]));
+          const chipsHtml = allSubs.map((subName) => {
+            const isSelected = pData.subs.includes(subName);
+            const chipCls = isSelected
+              ? 'bg-[#D4AF37]/25 text-[#E6C65B] border-[#D4AF37] font-semibold'
+              : 'bg-[#0B1120] text-slate-400 hover:text-slate-200 border-slate-800';
+            return `
+              <button type="button" data-action="toggle-sub" data-pillar="${p.id}" data-sub="${escapeHTML(subName)}"
+                class="px-2.5 py-1.5 rounded-lg border text-[11px] transition active:scale-95 ${chipCls}">
+                ${isSelected ? '✓ ' : '+ '}${escapeHTML(subName)}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <article class="pillar-card rounded-2xl border p-4 space-y-3 ${cardBorder}">
+              <!-- Topo: Ícone, Nome, Meta Semanal e Toggle Principal -->
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${p.badgeClass}">
+                    ${p.icon}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="text-base font-bold text-[#F3EFE6]">${p.name}</h3>
+                      <span class="text-[11px] px-2 py-0.5 rounded-md bg-[#0B1120] border border-slate-800 text-slate-300 font-medium">
+                        ${weekDone}/${weekTarget} na semana
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-snug">
+                      Alvo: <span class="text-slate-300">${escapeHTML(goal.horizon)}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Botão Toggle Principal -->
+                <button type="button" data-action="toggle-pillar" data-pillar="${p.id}"
+                  class="shrink-0 px-3 py-2 rounded-xl border text-xs flex items-center gap-1.5 active:scale-95 transition ${toggleBtnStyle}">
+                  ${pData.done
+                    ? `<span>Concluído ✓</span>`
+                    : `<span class="w-3.5 h-3.5 rounded-full border border-slate-500 inline-block"></span><span>Pendente</span>`
+                  }
+                </button>
+              </div>
+
+              <!-- Barra discreta da meta semanal -->
+              <div class="w-full h-1.5 bg-[#0B1120] rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${weekPct}%; background-color: ${p.color}"></div>
+              </div>
+
+              <!-- Chips de Sub-atividades -->
+              <div class="flex flex-wrap gap-1.5">
+                ${chipsHtml}
+              </div>
+
+              <!-- Campo 1 linha: Ação concreta do dia -->
+              <div>
+                <label class="sr-only" for="action-${p.id}">Ação concreta de ${p.name}</label>
+                <input id="action-${p.id}" type="text" data-action="pillar-action-input" data-pillar="${p.id}"
+                  value="${escapeHTML(pData.action)}"
+                  placeholder="Ação concreta do dia (opcional)..."
+                  class="w-full bg-[#0B1120] border border-slate-800 focus:border-[#D4AF37]/70 rounded-xl px-3 py-2 text-xs text-[#F3EFE6] placeholder-slate-500 outline-none transition" />
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Eventos dos botões de Toggle de Pilar
+        listEl.querySelectorAll('button[data-action="toggle-pillar"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-pillar');
+            const rec = ensureDayStructure(selectedDate);
+            rec.pillars[pid].done = !rec.pillars[pid].done;
+            const pObj = PILLAR_DEFS.find((x) => x.id === pid);
+            persistNow(true, rec.pillars[pid].done ? `${pObj.name} marcado como concluído ✓` : `${pObj.name} alterado para pendente`);
+            renderExameTab();
+          });
+        });
+
+        // Eventos dos Chips de Sub-atividades
+        listEl.querySelectorAll('button[data-action="toggle-sub"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-pillar');
+            const subName = btn.getAttribute('data-sub');
+            const rec = ensureDayStructure(selectedDate);
+            const pEntry = rec.pillars[pid];
+
+            const idx = pEntry.subs.indexOf(subName);
+            if (idx === -1) {
+              pEntry.subs.push(subName);
+              pEntry.done = true; // Marca o pilar automaticamente ao selecionar sub-atividade
+              persistNow(true, `Sub-atividade "${subName}" registrada ✓`);
+            } else {
+              pEntry.subs.splice(idx, 1);
+              persistNow(true, `Sub-atividade "${subName}" removida`);
+            }
+            renderExameTab();
+          });
+        });
+
+        // Eventos dos inputs de ação concreta de 1 linha
+        listEl.querySelectorAll('input[data-action="pillar-action-input"]').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            const pid = inp.getAttribute('data-pillar');
+            const rec = ensureDayStructure(selectedDate);
+            rec.pillars[pid].action = e.target.value;
+            schedulePersist();
+          });
+          inp.addEventListener('blur', (e) => {
+            if (e.target.value.trim()) {
+              persistNow(true, 'Ação concreta salva ✓');
+            }
+          });
+        });
+
+        document.getElementById('exame-general-note').value = dayRecord.note || '';
+      }
+
+      // ==================== ABA 2: METAS POR DISCIPLINA ====================
+      function renderMetasTab() {
+        const container = document.getElementById('metas-editors-list');
+
+        container.innerHTML = PILLAR_DEFS.map((p) => {
+          const g = state.goals[p.id];
+          const freqOptions = [1, 2, 3, 4, 5, 6, 7].map((n) => {
+            const sel = Number(g.weeklyTarget) === n ? 'selected' : '';
+            return `<option value="${n}" ${sel}>${n}x por semana</option>`;
+          }).join('');
+
+          const tagsHtml = g.subActivities.map((sub, idx) => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0B1120] border border-slate-700 text-xs text-[#F3EFE6]">
+              <span>${escapeHTML(sub)}</span>
+              <button type="button" data-action="remove-sub" data-pillar="${p.id}" data-sub-idx="${idx}" aria-label="Remover"
+                class="text-slate-400 hover:text-rose-400 font-bold px-0.5">
+                ×
+              </button>
+            </span>
+          `).join('');
+
+          return `
+            <div class="bg-[#131C31] border border-slate-800 rounded-2xl p-4 space-y-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${p.badgeClass}">
+                  ${p.icon}
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-[#F3EFE6]">${p.name}</h3>
+                  <p class="text-[11px] text-slate-400">${p.subtitle}</p>
+                </div>
+              </div>
+
+              <!-- Alvo de Horizonte -->
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                  Alvo de Horizonte (Marco)
+                </label>
+                <input type="text" data-action="edit-horizon" data-pillar="${p.id}"
+                  value="${escapeHTML(g.horizon)}"
+                  placeholder="Ex: Alcançar a próxima faixa ou concluir certificação..."
+                  class="w-full bg-[#0B1120] border border-slate-800 focus:border-[#D4AF37] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#F3EFE6] outline-none" />
+              </div>
+
+              <!-- Frequência Semanal Alvo -->
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                  Frequência Semanal Alvo
+                </label>
+                <select data-action="edit-freq" data-pillar="${p.id}"
+                  class="w-full bg-[#0B1120] border border-slate-800 focus:border-[#D4AF37] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#F3EFE6] outline-none">
+                  ${freqOptions}
+                </select>
+              </div>
+
+              <!-- Sub-atividades do Pilar -->
+              <div class="space-y-2">
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Sub-atividades do Pilar
+                </label>
+                <div class="flex flex-wrap gap-1.5">
+                  ${tagsHtml || '<span class="text-xs text-slate-500">Nenhuma sub-atividade cadastrada.</span>'}
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                  <input type="text" id="new-sub-input-${p.id}"
+                    placeholder="Nova sub-atividade..."
+                    class="flex-1 bg-[#0B1120] border border-slate-800 focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#F3EFE6] placeholder-slate-500 outline-none" />
+                  <button type="button" data-action="add-sub" data-pillar="${p.id}"
+                    class="px-3.5 py-2 rounded-xl bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 border border-[#D4AF37]/50 text-[#E6C65B] text-xs font-bold shrink-0 active:scale-95 transition">
+                    + Adicionar
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bindings de edição das metas
+        container.querySelectorAll('input[data-action="edit-horizon"]').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            const pid = inp.getAttribute('data-pillar');
+            state.goals[pid].horizon = e.target.value;
+            schedulePersist();
+          });
+          inp.addEventListener('blur', () => {
+            persistNow(true, 'Alvo de horizonte atualizado ✓');
+          });
+        });
+
+        container.querySelectorAll('select[data-action="edit-freq"]').forEach((sel) => {
+          sel.addEventListener('change', (e) => {
+            const pid = sel.getAttribute('data-pillar');
+            state.goals[pid].weeklyTarget = Number(e.target.value);
+            persistNow(true, 'Meta semanal atualizada ✓');
+          });
+        });
+
+        container.querySelectorAll('button[data-action="remove-sub"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-pillar');
+            const idx = Number(btn.getAttribute('data-sub-idx'));
+            state.goals[pid].subActivities.splice(idx, 1);
+            persistNow(true, 'Sub-atividade removida ✓');
+            renderMetasTab();
+          });
+        });
+
+        container.querySelectorAll('button[data-action="add-sub"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-pillar');
+            const input = document.getElementById(`new-sub-input-${pid}`);
+            const val = input.value.trim();
+            if (!val) return;
+            if (!state.goals[pid].subActivities.includes(val)) {
+              state.goals[pid].subActivities.push(val);
+              persistNow(true, `"${val}" adicionada ✓`);
+              renderMetasTab();
+            } else {
+              showToast('Essa sub-atividade já existe.');
+            }
+          });
+        });
+      }
+
+      // ==================== ABA 3: BÚSSOLA ====================
+      function renderBussolaTab() {
+        const last7 = getLastNDaysISO(7);
+        const startFmt = parseDateISO(last7[0]).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        const endFmt = parseDateISO(last7[6]).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+
+        document.getElementById('bussola-week-range').textContent = `Últimos 7 dias (${startFmt} a ${endFmt})`;
+
+        const counts7 = { fe: 0, emocional: 0, guerreiro: 0, sabio: 0, artista: 0 };
+        let total7 = 0;
+
+        last7.forEach((iso) => {
+          PILLAR_DEFS.forEach((p) => {
+            if (state.days[iso]?.pillars?.[p.id]?.done) {
+              counts7[p.id]++;
+              total7++;
+            }
+          });
+        });
+
+        document.getElementById('bussola-week-score').textContent = total7;
+
+        const diagTitle = document.getElementById('bussola-diag-title');
+        const diagDesc = document.getElementById('bussola-diag-desc');
+
+        if (total7 >= 28) {
+          diagTitle.textContent = 'Alto Alinhamento Integral';
+          diagTitle.className = 'text-base sm:text-lg font-bold text-[#E6C65B] mt-0.5';
+          diagDesc.textContent = 'Excelente constância nos cinco pilares. Sua rotina está sustentando espírito, emoção, corpo, intelecto e arte em unidade.';
+        } else if (total7 >= 20) {
+          diagTitle.textContent = 'Semana Firme — Ajuste Fino';
+          diagTitle.className = 'text-base sm:text-lg font-bold text-sky-400 mt-0.5';
+          diagDesc.textContent = 'Boa base construída. Observe o gráfico radar abaixo para identificar qual vértice precisa de mais espaço nos próximos dias.';
+        } else {
+          diagTitle.textContent = 'Alerta de Sobrecarga Operacional';
+          diagTitle.className = 'text-base sm:text-lg font-bold text-rose-400 mt-0.5';
+          diagDesc.textContent = 'As demandas externas consumiram sua margem. Corte compromissos secundários, proteja seu descanso e retome o essencial.';
+        }
+
+        drawPentagonRadar(counts7);
+        render30DaysConsistency();
+        render14DaysGrid();
+      }
+
+      function drawPentagonRadar(counts7) {
+        const svg = document.getElementById('radar-svg');
+        const cx = 170;
+        const cy = 170;
+        const maxR = 104;
+        const levels = [1, 3, 5, 7];
+        const n = PILLAR_DEFS.length;
+
+        const pointAt = (idx, val) => {
+          const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / n;
+          const r = (val / 7) * maxR;
+          return {
+            x: cx + r * Math.cos(angle),
+            y: cy + r * Math.sin(angle)
+          };
+        };
+
+        let out = '';
+
+        levels.forEach((lvl) => {
+          const pts = PILLAR_DEFS.map((_, i) => {
+            const pt = pointAt(i, lvl);
+            return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+          }).join(' ');
+          out += `<polygon points="${pts}" fill="none" stroke="#283552" stroke-width="${lvl === 7 ? '1.5' : '1'}" stroke-dasharray="${lvl === 7 ? '' : '3,3'}" />`;
+        });
+
+        PILLAR_DEFS.forEach((_, i) => {
+          const pt = pointAt(i, 7);
+          out += `<line x1="${cx}" y1="${cy}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="#283552" stroke-width="1" />`;
+        });
+
+        const dataPoly = PILLAR_DEFS.map((p, i) => {
+          const pt = pointAt(i, counts7[p.id]);
+          return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+        }).join(' ');
+
+        out += `
+          <polygon points="${dataPoly}"
+            fill="rgba(212, 175, 55, 0.24)"
+            stroke="#D4AF37"
+            stroke-width="2.5"
+            stroke-linejoin="round" />
+        `;
+
+        PILLAR_DEFS.forEach((p, i) => {
+          const pt = pointAt(i, counts7[p.id]);
+          const lbl = pointAt(i, 8.75);
+
+          out += `
+            <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5"
+              fill="${p.color}" stroke="#0B1120" stroke-width="1.5" />
+            <text x="${lbl.x.toFixed(1)}" y="${lbl.y.toFixed(1)}"
+              text-anchor="middle" dominant-baseline="middle"
+              fill="#F3EFE6" font-size="11.5" font-weight="600" font-family="system-ui, -apple-system, sans-serif">
+              ${p.name} (${counts7[p.id]})
+            </text>
+          `;
+        });
+
+        svg.innerHTML = out;
+      }
+
+      function render30DaysConsistency() {
+        const last30 = getLastNDaysISO(30);
+        const container = document.getElementById('consistency-30d-list');
+
+        container.innerHTML = PILLAR_DEFS.map((p) => {
+          let done30 = 0;
+          last30.forEach((iso) => {
+            if (state.days[iso]?.pillars?.[p.id]?.done) done30++;
+          });
+          const pct30 = Math.round((done30 / 30) * 100);
+
+          const weekDone = getPillarWeeklyCount(p.id, getTodayISO());
+          const weekTarget = state.goals[p.id].weeklyTarget || 5;
+          const metWeekly = weekDone >= weekTarget;
+
+          return `
+            <div class="bg-[#0B1120] border border-slate-800/90 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-[#F3EFE6] flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${p.color}"></span>
+                  ${p.name}
+                </span>
+
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${metWeekly ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-300'}">
+                    Semana: ${weekDone}/${weekTarget} ${metWeekly ? '✓' : ''}
+                  </span>
+                  <span class="font-bold text-[#E6C65B]">${pct30}%</span>
+                </div>
+              </div>
+
+              <div class="w-full h-2 bg-[#131C31] rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${pct30}%; background-color: ${p.color}"></div>
+              </div>
+              <div class="text-[11px] text-slate-400">
+                ${done30} dias honrados nos últimos 30 dias
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function render14DaysGrid() {
+        const container = document.getElementById('grid-14-days');
+        const today = getTodayISO();
+        const items = [];
+
+        for (let i = 13; i >= 0; i--) {
+          const iso = addDaysISO(today, -i);
+          const d = parseDateISO(iso);
+          const dayNum = String(d.getDate()).padStart(2, '0');
+          const wd = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+          const score = getDayScore(iso);
+
+          let cls = 'bg-[#0B1120] border-slate-800 text-slate-400';
+          if (score === 5) cls = 'bg-[#D4AF37]/25 border-[#D4AF37] text-[#E6C65B] font-bold';
+          else if (score >= 3) cls = 'bg-sky-500/20 border-sky-400/50 text-sky-200 font-semibold';
+          else if (score >= 1) cls = 'bg-slate-800/80 border-slate-700 text-slate-200';
+
+          const ring = iso === today ? 'ring-1 ring-[#F3EFE6]/60' : '';
+
+          items.push(`
+            <button type="button" data-jump-day="${iso}"
+              class="flex flex-col items-center justify-center py-2 px-1 rounded-xl border text-center active:scale-95 transition ${cls} ${ring}">
+              <span class="text-[9px] uppercase opacity-75">${wd}</span>
+              <span class="text-xs mt-0.5">${dayNum}</span>
+              <span class="text-[10px] mt-0.5 font-bold">${score}/5</span>
+            </button>
+          `);
+        }
+
+        container.innerHTML = items.join('');
+
+        container.querySelectorAll('button[data-jump-day]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedDate = btn.getAttribute('data-jump-day');
+            switchTab('exame');
+            showToast(`Editando ${formatFriendlyDate(selectedDate).title}`);
+          });
+        });
+      }
+
+      function generateMonthlyReportText() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const monthName = now.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayDay = now.getDate();
+
+        const monthDates = [];
+        for (let d = 1; d <= todayDay; d++) {
+          monthDates.push(formatDateISO(new Date(year, month, d, 12, 0, 0)));
+        }
+
+        const lines = [];
+        lines.push(`OPUS — BALANÇO MENSAL (${monthName.toUpperCase()})`);
+        lines.push(`Período avaliado: Dia 01 a ${String(todayDay).padStart(2, '0')}/${String(month + 1).padStart(2, '0')}/${year} (${todayDay} de ${daysInMonth} dias do mês)`);
+        lines.push('==================================================');
+        lines.push('');
+
+        PILLAR_DEFS.forEach((p) => {
+          let doneDays = 0;
+          const subCounts = {};
+          const actions = [];
+
+          monthDates.forEach((iso) => {
+            const pEntry = state.days[iso]?.pillars?.[p.id];
+            if (pEntry) {
+              if (pEntry.done) doneDays++;
+              if (Array.isArray(pEntry.subs)) {
+                pEntry.subs.forEach((s) => {
+                  subCounts[s] = (subCounts[s] || 0) + 1;
+                });
+              }
+              if (pEntry.action && pEntry.action.trim()) {
+                const dayLabel = iso.split('-').reverse().slice(0, 2).join('/');
+                actions.push(`  • [${dayLabel}] ${pEntry.action.trim()}`);
+              }
+            }
+          });
+
+          const pct = todayDay > 0 ? Math.round((doneDays / todayDay) * 100) : 0;
+          const g = state.goals[p.id];
+
+          lines.push(`▸ ${p.name.toUpperCase()} — Consistência: ${pct}% (${doneDays}/${todayDay} dias)`);
+          lines.push(`  Alvo de Horizonte: ${g.horizon}`);
+          lines.push(`  Meta Semanal: ${g.weeklyTarget}x/semana`);
+
+          const subEntries = Object.entries(subCounts);
+          if (subEntries.length > 0) {
+            const subSummary = subEntries.map(([k, v]) => `${k} (${v}x)`).join(', ');
+            lines.push(`  Sub-atividades realizadas: ${subSummary}`);
+          } else {
+            lines.push(`  Sub-atividades realizadas: Nenhuma registrada`);
+          }
+
+          if (actions.length > 0) {
+            lines.push(`  Ações concretas registradas:`);
+            actions.forEach((a) => lines.push(a));
+          }
+          lines.push('');
+        });
+
+        lines.push('==================================================');
+        lines.push('Opus — A vida e o caráter são uma obra em construção contínua.');
+
+        return lines.join('\n');
+      }
+
+      // ==================== ABA 4: AJUSTE DE VELAS ====================
+      function initVelasWeekLabel() {
+        const week = getCurrentWeekDates(getTodayISO());
+        const sFmt = parseDateISO(week[0]).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+        const eFmt = parseDateISO(week[6]).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        document.getElementById('velas-week-label').value = `Semana de ${sFmt} a ${eFmt}`;
+      }
+
+      function renderVelasHistory() {
+        const container = document.getElementById('velas-history-list');
+        if (!state.reviews || state.reviews.length === 0) {
+          container.innerHTML = `
+            <div class="bg-[#131C31]/70 border border-dashed border-slate-700 rounded-2xl p-5 text-center text-xs text-slate-400">
+              Nenhuma revisão semanal salva ainda. Preencha o formulário acima no domingo para registrar seu histórico.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.reviews.map((r) => `
+          <details class="group bg-[#131C31] border border-slate-800 rounded-2xl overflow-hidden">
+            <summary class="list-none cursor-pointer p-4 flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-[#F3EFE6]">${escapeHTML(r.weekLabel)}</h4>
+                <span class="text-[11px] text-slate-400">Registrado em ${escapeHTML(r.savedAt)}</span>
+              </div>
+              <span class="text-xs text-[#D4AF37] font-bold group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-800 space-y-2.5 text-xs">
+              <div><strong class="text-[#D4AF37]">Fé:</strong> <span class="text-slate-300">${escapeHTML(r.fe || '—')}</span></div>
+              <div><strong class="text-sky-400">Emocional:</strong> <span class="text-slate-300">${escapeHTML(r.emocional || '—')}</span></div>
+              <div><strong class="text-rose-400">Guerreiro:</strong> <span class="text-slate-300">${escapeHTML(r.guerreiro || '—')}</span></div>
+              <div><strong class="text-emerald-400">Sábio:</strong> <span class="text-slate-300">${escapeHTML(r.sabio || '—')}</span></div>
+              <div><strong class="text-purple-400">Artista:</strong> <span class="text-slate-300">${escapeHTML(r.artista || '—')}</span></div>
+            </div>
+          </details>
+        `).join('');
+      }
+
+      // ==================== ABA 5: FUNDAMENTOS ====================
+      function renderFundamentosTab() {
+        const container = document.getElementById('fundamentos-cards-list');
+
+        container.innerHTML = PILLAR_DEFS.map((p) => `
+          <article class="bg-[#131C31] border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center gap-3 pb-2.5 border-b border-slate-800">
+              <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${p.badgeClass}">
+                ${p.icon}
+              </div>
+              <div>
+                <h3 class="font-serif text-base font-bold text-[#F3EFE6]">${p.name}</h3>
+                <p class="text-[11px] text-slate-400">${p.subtitle}</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs leading-relaxed">
+              <div>
+                <span class="font-bold uppercase tracking-wider text-[10px] text-[#D4AF37] block mb-0.5">
+                  O Conceito
+                </span>
+                <p class="text-slate-300">${p.foundations.concept}</p>
+              </div>
+
+              <div>
+                <span class="font-bold uppercase tracking-wider text-[10px] text-sky-400 block mb-0.5">
+                  Por que desenvolver
+                </span>
+                <p class="text-slate-300">${p.foundations.why}</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#0B1120] border border-[#D4AF37]/30">
+                <span class="font-bold uppercase tracking-wider text-[10px] text-[#E6C65B] block mb-0.5">
+                  Regra de Ouro
+                </span>
+                <p class="text-[#F3EFE6] font-medium">"${p.foundations.goldenRule}"</p>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // ==================== NAVEGAÇÃO ENTRE ABAS ====================
+      function switchTab(tabName) {
+        ['exame', 'metas', 'bussola', 'velas', 'fundamentos'].forEach((t) => {
+          const el = document.getElementById(`tab-${t}`);
+          if (t === tabName) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        });
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const target = btn.getAttribute('data-tab');
+          btn.setAttribute('aria-current', target === tabName ? 'page' : 'false');
+          if (target === tabName) {
+            btn.classList.remove('text-slate-400');
+            btn.classList.add('text-[#D4AF37]', 'bg-[#D4AF37]/15');
+          } else {
+            btn.classList.remove('text-[#D4AF37]', 'bg-[#D4AF37]/15');
+            btn.classList.add('text-slate-400');
+          }
+        });
+
+        if (tabName === 'exame') renderExameTab();
+        if (tabName === 'metas') renderMetasTab();
+        if (tabName === 'bussola') renderBussolaTab();
+        if (tabName === 'velas') renderVelasHistory();
+        if (tabName === 'fundamentos') renderFundamentosTab();
+      }
+
+      // ==================== CLIPBOARD SEGURO ====================
+      async function copyTextSafe(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg);
+            return;
+          }
+        } catch (err) {}
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('aria-hidden', 'true');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); }
+        catch (err) { showToast('Não foi possível copiar automaticamente.'); }
+        document.body.removeChild(ta);
+      }
+
+      // ==================== BINDING DE EVENTOS GERAIS ====================
+      function bindGlobalEvents() {
+        // Navegação inferior
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        // Modal Inspirações Diárias
+        document.getElementById('btn-open-inspirations').addEventListener('click', () => openInspirations(false));
+        document.getElementById('btn-close-inspirations').addEventListener('click', closeInspirations);
+        document.getElementById('btn-start-exam').addEventListener('click', () => {
+          closeInspirations();
+          switchTab('exame');
+        });
+        document.getElementById('modal-inspirations').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-inspirations') closeInspirations();
+        });
+
+        document.getElementById('btn-new-quote').addEventListener('click', () => {
+          const list = getFilteredQuotes();
+          currentQuoteIdx = (currentQuoteIdx + 1) % list.length;
+          renderQuoteDisplay();
+        });
+
+        document.getElementById('btn-copy-quote').addEventListener('click', () => {
+          const list = getFilteredQuotes();
+          const q = list[currentQuoteIdx];
+          if (q) copyTextSafe(`"${q.text}" — ${q.author}`, 'Citação copiada ✓');
+        });
+
+        document.getElementById('chk-auto-daily-quote').addEventListener('change', (e) => {
+          state.settings.autoShowInspiration = e.target.checked;
+          persistNow(true, e.target.checked ? 'Exibição diária ativada ✓' : 'Exibição diária desativada');
+        });
+
+        // Modal Instalar App (PWA Prompt ou Guia iOS/Android)
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+        });
+
+        document.getElementById('btn-install-app').addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              showToast('Opus instalado na tela inicial ✓');
+            }
+            deferredInstallPrompt = null;
+          } else {
+            document.getElementById('modal-install').classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('btn-close-install').addEventListener('click', () => {
+          document.getElementById('modal-install').classList.add('hidden');
+        });
+        document.getElementById('btn-done-install').addEventListener('click', () => {
+          document.getElementById('modal-install').classList.add('hidden');
+        });
+        document.getElementById('modal-install').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-install') document.getElementById('modal-install').classList.add('hidden');
+        });
+
+        // Modal Backup
+        document.getElementById('btn-open-backup').addEventListener('click', () => {
+          document.getElementById('modal-backup').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-backup').addEventListener('click', () => {
+          document.getElementById('modal-backup').classList.add('hidden');
+        });
+        document.getElementById('modal-backup').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-backup') document.getElementById('modal-backup').classList.add('hidden');
+        });
+
+        // Exportar JSON
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `opus-v2.2-backup-${getTodayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON exportado ✓');
+        });
+
+        // Importar JSON
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              if (imported && typeof imported === 'object' && imported.days) {
+                const currentBackup = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const backupUrl = URL.createObjectURL(currentBackup);
+                const backupLink = document.createElement('a'); backupLink.href = backupUrl; backupLink.download = `opus-v2.2-antes-da-importacao-${getTodayISO()}.json`; backupLink.click();
+                URL.revokeObjectURL(backupUrl);
+                state = sanitizeState(imported);
+                persistNow(true, 'Backup restaurado com sucesso ✓');
+                renderExameTab();
+                document.getElementById('modal-backup').classList.add('hidden');
+              } else {
+                showToast('Formato de backup inválido.');
+              }
+            } catch (err) {
+              showToast('Erro ao ler o arquivo JSON.');
+            }
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+
+        // Onboarding curto para primeira execução e escolha de perfil inicial.
+        const onboardingSteps = [
+          { title: 'Um exame curto para encerrar o dia', body: 'O Opus ajuda você a registrar o que foi praticado, o que merece atenção e qual ação concreta fica para amanhã.' },
+          { title: 'Cinco pilares, uma visão inteira', body: 'Fé, Emocional, Guerreiro, Sábio e Artista são pontos de partida. Você pode editar nomes de atividades, metas e horizontes sem criar conta.' },
+          { title: 'Seus dados ficam com você', body: 'O app é client-side: sem login, banco em nuvem, anúncios ou analytics. Faça backups JSON regulares e escolha como começar.' }
+        ];
+        function renderOnboardingStep() {
+          const step = onboardingSteps[onboardingStep];
+          document.getElementById('onboarding-title').textContent = step.title;
+          document.getElementById('onboarding-content').innerHTML = `<p>${escapeHTML(step.body)}</p>${onboardingStep === 2 ? '<div class="mt-4 grid gap-2"><button type="button" id="btn-onboarding-suggested" class="w-full py-3 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#E6C65B] font-bold">Usar metas sugeridas</button><button type="button" id="btn-onboarding-clean" class="w-full py-3 rounded-xl bg-[#0B1120] border border-slate-700 text-slate-200 font-semibold">Começar do zero</button></div>' : ''}`;
+          document.getElementById('onboarding-step-label').textContent = `${onboardingStep + 1} de ${onboardingSteps.length}`;
+          document.querySelectorAll('.onboarding-dot').forEach((dot, index) => dot.className = `onboarding-dot h-1 flex-1 rounded-full ${index <= onboardingStep ? 'bg-[#D4AF37]' : 'bg-slate-700'}`);
+          document.getElementById('btn-onboarding-back').classList.toggle('hidden', onboardingStep === 0);
+          document.getElementById('btn-onboarding-next').classList.toggle('hidden', onboardingStep === 2);
+          const suggested = document.getElementById('btn-onboarding-suggested');
+          const clean = document.getElementById('btn-onboarding-clean');
+          if (suggested) suggested.addEventListener('click', () => finishOnboarding(false));
+          if (clean) clean.addEventListener('click', () => finishOnboarding(true));
+        }
+        function openOnboarding() {
+          lastFocusedElement = document.activeElement;
+          onboardingStep = 0; renderOnboardingStep();
+          document.getElementById('modal-onboarding').classList.remove('hidden');
+        }
+        function finishOnboarding(cleanStart) {
+          if (cleanStart) { state.goals = JSON.parse(JSON.stringify(DEFAULT_GOALS)); state.days = {}; state.reviews = []; }
+          state.settings.onboardingCompleted = true;
+          persistNow(true, cleanStart ? 'Opus pronto para começar do zero ✓' : 'Metas sugeridas carregadas ✓');
+          document.getElementById('modal-onboarding').classList.add('hidden');
+          renderExameTab();
+          if (lastFocusedElement && lastFocusedElement.focus) lastFocusedElement.focus();
+        }
+        document.getElementById('btn-onboarding-next').addEventListener('click', () => { onboardingStep = Math.min(2, onboardingStep + 1); renderOnboardingStep(); });
+        document.getElementById('btn-onboarding-back').addEventListener('click', () => { onboardingStep = Math.max(0, onboardingStep - 1); renderOnboardingStep(); });
+        document.getElementById('btn-clear-start').addEventListener('click', () => {
+          state.goals = JSON.parse(JSON.stringify(DEFAULT_GOALS)); state.days = {}; state.reviews = [];
+          state.settings.onboardingCompleted = true; persistNow(true, 'Exemplos removidos. Comece do zero ✓');
+          document.getElementById('modal-backup').classList.add('hidden'); renderExameTab();
+        });
+        document.getElementById('modal-onboarding').addEventListener('click', (e) => { if (e.target.id === 'modal-onboarding') finishOnboarding(false); });
+
+        // Preencher Exemplo
+        document.getElementById('btn-seed-demo').addEventListener('click', () => {
+          const today = getTodayISO();
+          const demoPatterns = [
+            { fe: ['Reflexão / Silêncio'], emocional: ['Pausa consciente'], guerreiro: ['Treino'], sabio: ['Finanças'], artista: [], actions: { sabio: 'Planejamento financeiro mensal revisado com disciplina' } },
+            { fe: ['Leitura'], emocional: ['Presença'], guerreiro: ['Movimento'], sabio: ['Estudo'], artista: ['Criação'], actions: { artista: 'Sessão de prática criativa concluída' } },
+            { fe: ['Reflexão / Silêncio'], emocional: ['Registro emocional'], guerreiro: [], sabio: ['Trabalho profundo'], artista: ['Natureza'], actions: { sabio: '45 min de foco único sem interrupções' } },
+            { fe: ['Serviço'], emocional: ['Pausa consciente'], guerreiro: ['Treino'], sabio: ['Leitura'], artista: ['Cultura'], actions: { emocional: 'Respirei antes de responder sob pressão' } },
+            { fe: ['Reflexão / Silêncio', 'Leitura'], emocional: ['Presença'], guerreiro: ['Descanso'], sabio: [], artista: ['Criação'], actions: { guerreiro: 'Horário de descanso protegido sem telas' } },
+            { fe: ['Leitura'], emocional: ['Presença'], guerreiro: ['Treino'], sabio: ['Finanças', 'Leitura'], artista: ['Natureza'], actions: { guerreiro: 'Treino físico concluído pela manhã' } },
+            { fe: ['Serviço'], emocional: ['Pausa consciente'], guerreiro: [], sabio: ['Estudo'], artista: ['Cultura'], actions: { fe: 'Dediquei tempo ao serviço voluntário' } }
+          ];
+
+          for (let i = 6; i >= 0; i--) {
+            const iso = addDaysISO(today, -i);
+            const pat = demoPatterns[6 - i];
+            const dayObj = createEmptyDay();
+            PILLAR_DEFS.forEach((p) => {
+              const subs = pat[p.id] || [];
+              dayObj.pillars[p.id] = {
+                done: subs.length > 0,
+                subs: [...subs],
+                action: pat.actions[p.id] || ''
+              };
+            });
+            dayObj.note = 'Registro de demonstração para visualização da Bússola.';
+            state.days[iso] = dayObj;
+          }
+
+          persistNow(true, 'Dados de exemplo preenchidos ✓');
+          document.getElementById('modal-backup').classList.add('hidden');
+          switchTab('bussola');
+        });
+
+        // Resetar Dados
+        const resetBox = document.getElementById('reset-confirm-box');
+        document.getElementById('btn-reset-prompt').addEventListener('click', () => resetBox.classList.remove('hidden'));
+        document.getElementById('btn-reset-cancel').addEventListener('click', () => resetBox.classList.add('hidden'));
+        document.getElementById('btn-reset-confirm').addEventListener('click', () => {
+          state.goals = JSON.parse(JSON.stringify(DEFAULT_GOALS));
+          state.days = {};
+          state.reviews = [];
+          persistNow(true, 'Aplicativo resetado com metas padrão ✓');
+          resetBox.classList.add('hidden');
+          document.getElementById('modal-backup').classList.add('hidden');
+          renderExameTab();
+        });
+
+        // Navegação de Datas no Exame da Noite
+        document.getElementById('btn-prev-day').addEventListener('click', () => {
+          selectedDate = addDaysISO(selectedDate, -1);
+          renderExameTab();
+        });
+        document.getElementById('btn-next-day').addEventListener('click', () => {
+          selectedDate = addDaysISO(selectedDate, 1);
+          renderExameTab();
+        });
+        document.getElementById('btn-today').addEventListener('click', () => {
+          selectedDate = getTodayISO();
+          renderExameTab();
+        });
+
+        // Nota Geral do Exame da Noite
+        document.getElementById('exame-general-note').addEventListener('input', (e) => {
+          const rec = ensureDayStructure(selectedDate);
+          rec.note = e.target.value;
+          schedulePersist();
+        });
+        document.getElementById('exame-general-note').addEventListener('blur', (e) => {
+          if (e.target.value.trim()) {
+            persistNow(true, 'Nota do Exame salva ✓');
+          }
+        });
+
+        // Relatório Mensal na Bússola
+        document.getElementById('btn-generate-report').addEventListener('click', () => {
+          const report = generateMonthlyReportText();
+          const outBox = document.getElementById('monthly-report-output');
+          outBox.value = report;
+          copyTextSafe(report, 'Resumo mensal gerado e copiado ✓');
+        });
+
+        document.getElementById('btn-copy-report-only').addEventListener('click', () => {
+          const outBox = document.getElementById('monthly-report-output');
+          if (!outBox.value.trim()) {
+            outBox.value = generateMonthlyReportText();
+          }
+          copyTextSafe(outBox.value, 'Relatório copiado ✓');
+        });
+
+        // Formulário Ajuste de Velas
+        document.getElementById('velas-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const weekLabel = document.getElementById('velas-week-label').value.trim();
+          const fe = document.getElementById('v-fe').value.trim();
+          const emocional = document.getElementById('v-emocional').value.trim();
+          const guerreiro = document.getElementById('v-guerreiro').value.trim();
+          const sabio = document.getElementById('v-sabio').value.trim();
+          const artista = document.getElementById('v-artista').value.trim();
+
+          if (!fe && !emocional && !guerreiro && !sabio && !artista) {
+            showToast('Preencha ao menos uma resposta antes de salvar.');
+            return;
+          }
+
+          state.reviews.unshift({
+            id: Date.now(),
+            weekLabel: weekLabel || 'Revisão Semanal',
+            savedAt: new Date().toLocaleDateString('pt-BR'),
+            fe,
+            emocional,
+            guerreiro,
+            sabio,
+            artista
+          });
+
+          persistNow(true, 'Revisão da semana salva ✓');
+
+          ['v-fe', 'v-emocional', 'v-guerreiro', 'v-sabio', 'v-artista'].forEach((id) => {
+            document.getElementById(id).value = '';
+          });
+
+          renderVelasHistory();
+        });
+
+        // Listeners de Segurança ao Minimizar / Sair da Página
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('[role=dialog]:not(.hidden)').forEach((dialog) => dialog.classList.add('hidden'));
+          }
+        });
+        window.addEventListener('pagehide', () => persistNow(false));
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden') {
+            persistNow(false);
+          }
+        });
+      }
+
+      // ==================== INICIALIZAÇÃO ====================
+      function registerOfflineApp() {
+        if (window.location.protocol === 'file:') {
+          updateSaveBadge('Modo arquivo local (use HTTPS)', true);
+          return;
+        }
+        if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+          navigator.serviceWorker.register('./sw.js').catch(() => showToast('Modo offline será ativado após a primeira visita.'));
+        }
+      }
+      async function initApp() {
+        await loadState();
+        initVelasWeekLabel();
+        bindGlobalEvents();
+        renderExameTab();
+        switchTab('exame');
+        registerOfflineApp();
+        if (!state.settings.onboardingCompleted) openOnboarding();
+        else checkAutoDailyInspiration();
+      }
+      initApp().catch((err) => { console.error('Falha ao iniciar Opus:', err); showToast('Não foi possível carregar os dados locais.'); });
+    })();
+  </script>
+</body>
+</html>

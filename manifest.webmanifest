@@ -1,0 +1,14 @@
+{
+  "name": "Opus — Obra em Construção Contínua",
+  "short_name": "Opus",
+  "description": "Um diário pessoal de caráter, propósito e constância.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    { "src": "./opus-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
